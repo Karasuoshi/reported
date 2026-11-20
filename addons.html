@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Аддоны · &lt;Reported&gt;</title>
-<meta name="description" content="Описание аддона Karasuoshi Rested Buff для WoW Forever.">
+<meta name="description" content="Karasuoshi Rested Buff, Soul Service и Emotes для WoW Forever: актуальные ZIP, возможности и команды.">
 <link rel="icon" type="image/png" href="site/img/icon-64.png">
 <link rel="apple-touch-icon" href="site/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Open+Sans:wght@400;600&family=Philosopher:wght@400;700&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Стиль как у «Пути новичка». Список строится по addons/addons.json:
-   новый аддон или версия = правка только json, html не меняется. */
+/* Стиль как у «Пути новичка». Статическая витрина и ZIP: собраны из проверенного каталога. */
 :root{
   color-scheme: dark;
   --bg:#060910; --s2:#151b25; --s3:#1f2735;
@@ -107,7 +106,7 @@ button{font:inherit; color:inherit}
   .cmds li, .log li{grid-template-columns:minmax(0,1fr); gap:0}
 }
 </style>
-</head>
+<style>.addon-glyph{display:grid;place-items:center;font:36px/1 Georgia;color:#ffcf74;background:radial-gradient(ellipse,#75603f44,#090f1a);border:1px solid #99723c70;border-radius:7px}.go{flex-direction:column;gap:5px}.download-meta{font:400 .875rem/1.2 var(--f-body);opacity:.8}.ad-meta,.copy,.cmds li,.log li,.foot{font-size:.875rem}.how ol{font-size:1rem}.package-note{color:var(--muted);font-size:.875rem;margin:0}.checksum{font-size:.875rem;margin-top:8px}.checksum code{display:block;overflow-wrap:anywhere;font-size:.8125rem;margin-top:8px}.how h2{margin-bottom:12px}.how p{margin:12px 0 0;color:#aab2bf}.how code{font-size:.875rem}.ad-short{font-size:1rem}.hero p{max-width:580px}.updated{color:var(--muted);font-size:.875rem}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style></head>
 <body>
 
 <main class="stage">
@@ -115,73 +114,19 @@ button{font:inherit; color:inherit}
 
   <header class="hero">
     <h1>Аддоны</h1>
-    <p>Аддон для WoW Forever</p>
+    <p>Небольшие помощники для WoW Forever.<br>Три аддона, каждый работает отдельно.</p><span class="updated">Обновлено 20 ноября 2026</span>
   </header>
 
-  <div class="list" id="list"><div class="ad"><div class="empty">Загружаю…</div></div></div>
+  <div class="list" id="list"><article class="ad" id="KarasuoshiRestedBuff"><div class="ad-row"><div class="ad-ico addon-glyph" aria-hidden="true">☽</div><div><h2>Karasuoshi Rested Buff</h2><p class="ad-meta">v1.9.2 · Прокачка и бафы</p><p class="ad-short">Показывает состояние еды, спальника, отдыха и костра; напоминает о недостающих бафах и даёт кнопки для ручного использования.</p></div><a class="go" href="downloads/KarasuoshiRestedBuff-1.9.2.zip" download>Скачать ZIP<span class="download-meta">34 КБ</span></a></div><details class="ad-more"><summary>Возможности и команды</summary><div class="det"><div><h3>Что умеет</h3><ul class="facts"><li>Компактная панель бафов и таймеры отдыха.</li><li>Настраиваемые напоминания, масштаб, положение и отображение в бою.</li><li>Эмоции вынесены в отдельный Karasuoshi Emotes; для бафов он не требуется.</li></ul></div><div><h3>Команды</h3><ul class="cmds"><li><code>/krb</code><span>Список команд и версия.</span></li><li><code>/krb config</code><span>Окно настроек.</span></li><li><code>/krb status</code><span>Текущее состояние бафов.</span></li><li><code>/krb show</code><span>Показать панель.</span></li><li><code>/krb hide</code><span>Скрыть панель.</span></li></ul></div><div><h3>Особенности</h3><ul class="facts"><li>Действия выполняются игроком через кнопки.</li></ul></div><div><h3>Пакет</h3><p class="package-note">Обновлён 2026-11-16 · ZIP содержит папку KarasuoshiRestedBuff.</p><details class="checksum"><summary>SHA-256</summary><code>c58750d7be66f275fb4f922c95f461302a4cf68763686cac0aecfd439783d262</code></details></div></div></details></article><article class="ad" id="KarasuoshiSoulService"><div class="ad-row"><div class="ad-ico addon-glyph" aria-hidden="true">✦</div><div><h2>Karasuoshi Soul Service</h2><p class="ad-meta">v0.1.6-alpha · Чернокнижник</p><p class="ad-short">Панель чернокнижника для Healthstone, призыва, демонов, осколков и личных бафов.</p></div><a class="go" href="downloads/KarasuoshiSoulService-0.1.6-alpha.zip" download>Скачать ZIP<span class="download-meta">13 КБ</span></a></div><details class="ad-more"><summary>Возможности и команды</summary><div class="det"><div><h3>Что умеет</h3><ul class="facts"><li>Создание Healthstone и подготовка готового камня к обмену.</li><li>Кнопки изученных демонов, призыва и бафов.</li><li>Компактные напоминания о броне, Healthstone, камне на оружии и Detect Invisibility.</li></ul></div><div><h3>Команды</h3><ul class="cmds"><li><code>/kss</code><span>Показать или скрыть панель.</span></li><li><code>/kss config</code><span>Настройки.</span></li><li><code>/kss reminders</code><span>Предпросмотр и перемещение значков напоминаний.</span></li><li><code>/kss call</code><span>Объявление о Healthstone в группе.</span></li><li><code>/kss add</code><span>Добавить готовый камень в обмен.</span></li><li><code>/kss status</code><span>Диагностика состояния.</span></li></ul></div><div><h3>Особенности</h3><ul class="facts"><li>Работает для класса Warlock.</li><li>Создание и применение камня на оружии требуют отдельных нажатий.</li><li>Экспериментальное заполнение обмена выключено по умолчанию; оба игрока подтверждают обмен сами.</li></ul></div><div><h3>Пакет</h3><p class="package-note">Обновлён 2026-11-17 · ZIP содержит папку KarasuoshiSoulService.</p><details class="checksum"><summary>SHA-256</summary><code>65e44f73eeac3b067021c521adc357876ab0932ddf636a6b3a0afe5f9b6ec6fd</code></details></div></div></details></article><article class="ad" id="KarasuoshiEmotes"><div class="ad-row"><div class="ad-ico addon-glyph" aria-hidden="true">☷</div><div><h2>Karasuoshi Emotes</h2><p class="ad-meta">v0.4.1-alpha · Общение</p><p class="ad-short">Отдельная панель эмоций, избранного и коротких английских реплик для группы.</p></div><a class="go" href="downloads/KarasuoshiEmotes-0.4.1-alpha.zip" download>Скачать ZIP<span class="download-meta">10 КБ</span></a></div><details class="ad-more"><summary>Возможности и команды</summary><div class="det"><div><h3>Что умеет</h3><ul class="facts"><li>Категории эмоций и закреплённое избранное.</li><li>Реплики приветствия, готовности и благодарности отправляются нажатием.</li><li>Кнопка Thanks &amp; leave благодарит группу и выходит из неё.</li></ul></div><div><h3>Команды</h3><ul class="cmds"><li><code>/ke</code><span>Открыть или закрыть панель.</span></li><li><code>/kemotes</code><span>То же действие.</span></li><li><code>/ke reset</code><span>Сбросить положение значка.</span></li></ul></div><div><h3>Особенности</h3><ul class="facts"><li>Сообщения и эмоции запускаются осознанным нажатием.</li><li>Выход из группы заблокирован в бою; без группы реплики не отправляются.</li></ul></div><div><h3>Пакет</h3><p class="package-note">Обновлён 2026-11-16 · ZIP содержит папку KarasuoshiEmotes.</p><details class="checksum"><summary>SHA-256</summary><code>854ebdf47b3ead44e32839d1e1985bba7976b5fbb3c2e399fcbacf89d916ae62</code></details></div></div></details></article></div>
 
-  <section class="how"><h2>Об аддоне</h2><p>Возможности, команды и история обновлений. Скачивание пока не открыто.</p></section>
+  <section class="how"><h2>Установка</h2><ol><li>Скачай ZIP нужного аддона и распакуй его.</li><li>Помести папку аддона в <code>World of Warcraft\_forever_\Interface\AddOns\</code>. Внутри папки должен лежать файл <code>.toc</code>.</li><li>Если ставишь впервые — полностью перезапусти игру. При обновлении замени файлы и выполни <code>/reload</code> вне боя.</li></ol><p>Soul Service и Emotes выпускаются как alpha. Настройки сохраняются игрой отдельно от папки аддона.</p></section>
 
-  <footer class="foot"><nav aria-label="Разделы сайта"><a class="go" href="./">Путь новичка</a><a class="ghost" href="addons.html">Аддон</a></nav><p>&lt;Reported&gt; · World of Warcraft Forever</p></footer>
+  <footer class="foot"><nav aria-label="Разделы сайта"><a class="go" href="./">Путь новичка</a><a class="ghost" href="addons.html">Аддоны</a></nav><p>&lt;Reported&gt; · World of Warcraft Forever</p></footer>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-(function(){
-  var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  var LOG_SHOWN = 3;   // сколько последних версий показывать в «Подробнее»
-  var NEW_DAYS = 7;    // сколько дней версия считается новой
 
-  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function arr(x){ return Array.isArray(x) ? x : []; }
-  function ymd(s){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? [+m[1], +m[2], +m[3]] : null; }
-  function dateLong(s){ var d = ymd(s); return d ? d[2] + ' ' + MONTHS[d[1] - 1] : ''; }
-  function isNew(s){ var d = ymd(s); return !!d && Date.now() - Date.UTC(d[0], d[1] - 1, d[2]) < NEW_DAYS * 864e5; }
-  function safeId(s){ return String(s || '').replace(/[^A-Za-z0-9_-]/g, ''); }
-  function safeImg(s){ return 'site/img/icon-64.png'; }
-  var DL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>';
 
-  function card(a){
-    var id = safeId(a.id), feats = arr(a.features), cmds = arr(a.commands), log = arr(a.changelog).slice(0, LOG_SHOWN);
-    var more = '';
-    if (feats.length) more += '<div><h3>Что умеет</h3><ul class="facts">' + feats.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
-    if (cmds.length) more += '<div><h3>Команды</h3><ul class="cmds">' + cmds.map(function(c){ return '<li><code>' + esc(c[0]) + '</code><span>' + esc(c[1]) + '</span></li>'; }).join('') + '</ul></div>';
-    if (log.length) more += '<div><h3>Что нового</h3><ul class="log">' + log.map(function(c){ return '<li><b>' + esc(c[0]) + '</b><span>' + esc(c[2]) + '</span></li>'; }).join('') + '</ul></div>';
-    return '<article class="ad" id="' + id + '">' +
-      '<div class="ad-row">' +
-        '<img class="ad-ico" src="' + esc(safeImg(a.icon)) + '" alt="" width="56" height="56">' +
-        '<div><h2>' + esc(a.title) + '</h2>' +
-          '<p class="ad-meta">v' + esc(a.version) + ' · ' + esc(dateLong(a.released)) + (isNew(a.released) ? ' · <span class="new">новая версия</span>' : '') + '</p>' +
-          (a.short ? '<p class="ad-short">' + esc(a.short) + '</p>' : '') + '</div>' +
-        '<span class="ad-meta">Скачивание пока недоступно</span>' +
-      '</div>' +
-      (more ? '<details class="ad-more"><summary>Подробнее</summary><div class="det">' + more + '</div></details>' : '') +
-    '</article>';
-  }
-
-  var list = document.getElementById('list');
-  fetch('site/addons/addons.json', {cache: 'no-store'})
-    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
-    .then(function(data){
-      var items = arr(data && data.addons);
-      list.innerHTML = items.length ? items.map(card).join('') : '<div class="ad"><div class="empty">Аддонов пока нет.</div></div>';
-      if (location.hash){ var t = document.getElementById(location.hash.slice(1)); if (t){ var d = t.querySelector('details'); if (d) d.open = true; t.scrollIntoView(); } }
-    })
-    .catch(function(){ list.innerHTML = '<div class="ad"><div class="empty">Не удалось загрузить список. Обнови страницу.</div></div>'; });
-
-  // кнопка «Копировать» у пути
-  var toastT;
-  function toast(t){ var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove('on'); }, 1600); }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-copy]'); if (!b) return;
-    var text = b.getAttribute('data-copy');
-    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('Путь скопирован'); } catch (x) { toast('Не получилось скопировать'); }
-    document.body.removeChild(ta);
-  });
-})();
-</script>
 </body>
 </html>
+

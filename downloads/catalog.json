@@ -1,0 +1,131 @@
+{
+  "updated": "2026-11-20",
+  "game": "WoW Forever 1.60.x",
+  "addons": [
+    {
+      "id": "KarasuoshiRestedBuff",
+      "name": "Karasuoshi Rested Buff",
+      "version": "1.9.2",
+      "released": "2026-11-16",
+      "status": "release",
+      "category": "Прокачка и бафы",
+      "summary": "Показывает состояние еды, спальника, отдыха и костра; напоминает о недостающих бафах и даёт кнопки для ручного использования.",
+      "features": [
+        "Компактная панель бафов и таймеры отдыха.",
+        "Настраиваемые напоминания, масштаб, положение и отображение в бою.",
+        "Эмоции вынесены в отдельный Karasuoshi Emotes; для бафов он не требуется."
+      ],
+      "commands": [
+        {
+          "command": "/krb",
+          "description": "Список команд и версия."
+        },
+        {
+          "command": "/krb config",
+          "description": "Окно настроек."
+        },
+        {
+          "command": "/krb status",
+          "description": "Текущее состояние бафов."
+        },
+        {
+          "command": "/krb show",
+          "description": "Показать панель."
+        },
+        {
+          "command": "/krb hide",
+          "description": "Скрыть панель."
+        }
+      ],
+      "limitations": [
+        "Действия выполняются игроком через кнопки."
+      ],
+      "download": "downloads/KarasuoshiRestedBuff-1.9.2.zip",
+      "sha256": "c58750d7be66f275fb4f922c95f461302a4cf68763686cac0aecfd439783d262",
+      "bytes": 35165
+    },
+    {
+      "id": "KarasuoshiSoulService",
+      "name": "Karasuoshi Soul Service",
+      "version": "0.1.6-alpha",
+      "released": "2026-11-17",
+      "status": "alpha",
+      "category": "Чернокнижник",
+      "summary": "Панель чернокнижника для Healthstone, призыва, демонов, осколков и личных бафов.",
+      "features": [
+        "Создание Healthstone и подготовка готового камня к обмену.",
+        "Кнопки изученных демонов, призыва и бафов.",
+        "Компактные напоминания о броне, Healthstone, камне на оружии и Detect Invisibility."
+      ],
+      "commands": [
+        {
+          "command": "/kss",
+          "description": "Показать или скрыть панель."
+        },
+        {
+          "command": "/kss config",
+          "description": "Настройки."
+        },
+        {
+          "command": "/kss reminders",
+          "description": "Предпросмотр и перемещение значков напоминаний."
+        },
+        {
+          "command": "/kss call",
+          "description": "Объявление о Healthstone в группе."
+        },
+        {
+          "command": "/kss add",
+          "description": "Добавить готовый камень в обмен."
+        },
+        {
+          "command": "/kss status",
+          "description": "Диагностика состояния."
+        }
+      ],
+      "limitations": [
+        "Работает для класса Warlock.",
+        "Создание и применение камня на оружии требуют отдельных нажатий.",
+        "Экспериментальное заполнение обмена выключено по умолчанию; оба игрока подтверждают обмен сами."
+      ],
+      "download": "downloads/KarasuoshiSoulService-0.1.6-alpha.zip",
+      "sha256": "65e44f73eeac3b067021c521adc357876ab0932ddf636a6b3a0afe5f9b6ec6fd",
+      "bytes": 13016
+    },
+    {
+      "id": "KarasuoshiEmotes",
+      "name": "Karasuoshi Emotes",
+      "version": "0.4.1-alpha",
+      "released": "2026-11-16",
+      "status": "alpha",
+      "category": "Общение",
+      "summary": "Отдельная панель эмоций, избранного и коротких английских реплик для группы.",
+      "features": [
+        "Категории эмоций и закреплённое избранное.",
+        "Реплики приветствия, готовности и благодарности отправляются нажатием.",
+        "Кнопка Thanks & leave благодарит группу и выходит из неё."
+      ],
+      "commands": [
+        {
+          "command": "/ke",
+          "description": "Открыть или закрыть панель."
+        },
+        {
+          "command": "/kemotes",
+          "description": "То же действие."
+        },
+        {
+          "command": "/ke reset",
+          "description": "Сбросить положение значка."
+        }
+      ],
+      "limitations": [
+        "Сообщения и эмоции запускаются осознанным нажатием.",
+        "Выход из группы заблокирован в бою; без группы реплики не отправляются."
+      ],
+      "download": "downloads/KarasuoshiEmotes-0.4.1-alpha.zip",
+      "sha256": "854ebdf47b3ead44e32839d1e1985bba7976b5fbb3c2e399fcbacf89d916ae62",
+      "bytes": 9802
+    }
+  ]
+}
