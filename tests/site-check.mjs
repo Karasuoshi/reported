@@ -3,7 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 
 const base = 'http://127.0.0.1:8765';
-const pages = [{ path: '/', name: 'novice' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }];
+const pages = [{ path: '/', name: 'novice' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }, { path: '/hyjal-summit.html', name: 'hyjal-summit' }];
 const sizes = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }];
 const server = spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 let browser;
@@ -73,6 +73,30 @@ try {
         check((await marks.locator('.marker-bg').evaluateAll(xs => xs.map(x => x.getAttribute('fill')))).every(x => x === '#7896bd'), size.name + ' restore default icons');
         await page.locator('#composition summary').click();
       }
+      if (item.name === 'hyjal-summit') {
+        check(await page.locator('article.boss').count() === 13, size.name + ' thirteen Hyjal bosses');
+        check(await page.locator('svg.arena').count() === 13, size.name + ' thirteen Hyjal diagrams');
+        check(await page.locator('article.boss .phasebox').count() === 13, size.name + ' thirteen phase sections');
+        check(await page.locator('article.boss .rolecard').count() === 39, size.name + ' thirty-nine role cards');
+        check(await page.locator('[data-player-slot]').count() === 260, size.name + ' 260 role markers');
+        check(await page.locator('[data-class-slot]').count() === 20, size.name + ' twenty selectors');
+        check(await page.locator('#council [data-role="tank"]').count() === 4, size.name + ' four Council tanks');
+        check(await page.locator('#nythus [data-role="heal"]').count() === 6, size.name + ' six Nythus healers');
+        const missingAnchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.getElementById(h.slice(1))));
+        check(!missingAnchors.length, size.name + ' Hyjal missing anchors: ' + missingAnchors.join(', '));
+        await page.locator('#composition summary').click();
+        const marks=page.locator('[data-player-slot="0"]');
+        await page.locator('#class-0').selectOption('warrior');
+        await page.locator('#slot-0').fill('TestTank');
+        check((await marks.locator('.marker-name').allTextContents()).every(x=>x==='TestTank'), size.name + ' Hyjal dynamic names');
+        check((await marks.locator('.marker-bg').evaluateAll(xs=>xs.map(x=>x.getAttribute('fill')))).every(x=>x==='#C79C6E'), size.name + ' Hyjal dynamic classes');
+        await page.reload({waitUntil:'domcontentloaded'});
+        await page.locator('#composition summary').click();
+        check(await page.locator('#slot-0').inputValue()==='TestTank' && await page.locator('#class-0').inputValue()==='warrior', size.name + ' Hyjal persistence');
+        await page.locator('#clear').click();
+        check((await marks.locator('.marker-name').allTextContents()).every(x=>x==='Т1'), size.name + ' Hyjal reset');
+        await page.locator('#composition summary').click();
+      }
       await page.close();
     }
     await context.close();
@@ -87,5 +111,5 @@ if (failures.length) {
   console.error('SITE CHECK FAILED:\n' + failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('SITE CHECK PASSED: 6 screenshots saved in site-screenshots/');
+  console.log('SITE CHECK PASSED: 8 screenshots saved in site-screenshots/');
 }
