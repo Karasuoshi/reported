@@ -52,12 +52,25 @@ try {
         check(!missingAnchors.length, size.name + ' missing anchors: ' + missingAnchors.join(', '));
         check(await page.locator('article.boss a.go').count() === 5, size.name + ' five kill links');
         await page.locator('#composition summary').click();
+        check(await page.locator('[data-player-slot]').count() === 50, size.name + ' fifty dynamic markers');
+        check(await page.locator('[data-class-slot]').count() === 10, size.name + ' ten class selectors');
+        const marks = page.locator('[data-player-slot="0"]');
+        await page.locator('#class-0').selectOption('warrior');
         await page.locator('#slot-0').fill('TestTank');
+        check((await marks.locator('.marker-name').allTextContents()).every(x => x === 'TestTank'), size.name + ' name updates all diagrams');
+        check((await marks.locator('.marker-bg').evaluateAll(xs => xs.map(x => x.getAttribute('fill')))).every(x => x === '#C79C6E'), size.name + ' class color updates all diagrams');
+        await page.locator('#class-1').selectOption('druid');
+        check(await page.locator('[data-player-slot="1"][data-role="dps"]').count() === 3, size.name + ' flexible seventh DPS');
         await page.reload({waitUntil:'domcontentloaded'});
         await page.locator('#composition summary').click();
-        check(await page.locator('#slot-0').inputValue() === 'TestTank', size.name + ' local composition persistence');
+        check(await page.locator('#slot-0').inputValue() === 'TestTank', size.name + ' local name persistence');
+        check(await page.locator('#class-0').inputValue() === 'warrior', size.name + ' local class persistence');
+        check((await marks.locator('.marker-name').allTextContents()).every(x => x === 'TestTank'), size.name + ' names restored on diagrams');
         await page.locator('#clear').click();
-        check(await page.locator('#slot-0').inputValue() === '', size.name + ' clear composition');
+        check(await page.locator('#slot-0').inputValue() === '', size.name + ' clear name');
+        check(await page.locator('#class-0').inputValue() === '', size.name + ' clear class');
+        check((await marks.locator('.marker-name').allTextContents()).every(x => x === 'Т1'), size.name + ' restore default labels');
+        check((await marks.locator('.marker-bg').evaluateAll(xs => xs.map(x => x.getAttribute('fill')))).every(x => x === '#7896bd'), size.name + ' restore default icons');
         await page.locator('#composition summary').click();
       }
       await page.close();
