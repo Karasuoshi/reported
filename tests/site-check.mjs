@@ -3,7 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 
 const base = 'http://127.0.0.1:8765';
-const pages = [{ path: '/', name: 'home' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }, { path: '/hyjal-summit.html', name: 'hyjal-summit' }];
+const pages = [{ path: '/', name: 'home' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }, { path: '/hyjal-summit.html', name: 'hyjal-summit' }, { path: '/roster-60.html', name: 'roster-60' }];
 const sizes = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }];
 const server = spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 let browser;
@@ -110,6 +110,40 @@ try {
         check((await marks.locator('.marker-name').allTextContents()).every(x=>x==='Т1'), size.name + ' Hyjal reset');
         await page.locator('#composition summary').click();
       }
+
+      if (item.name === 'roster-60') {
+        check(await page.locator('.player').count() === 11, size.name + ' eleven roster players');
+        check(await page.locator('.player[data-gs=""]').count() === 3, size.name + ' three unavailable GS values');
+        check(await page.locator('.player[data-gs="0"]').count() === 0, size.name + ' no false zero GS');
+        check(await page.locator('.player a.profile').count() === 11, size.name + ' eleven profile links');
+        check(await page.locator('a[href="index.html"],a[href="barrow-deeps.html"],a[href="hyjal-summit.html"],a[href="addons.html"]').count() === 0, size.name + ' detached roster page');
+        check(!/информация для|для рейд.?лидера|для рла/i.test(await page.locator('body').innerText()), size.name + ' no contextual filler');
+        await page.locator('[data-filter="Paladin"]').click();
+        check(await page.locator('.player:visible').count() === 3, size.name + ' paladin filter');
+        await page.locator('[data-filter="all"]').click();
+        await page.locator('#search').fill('Эбош');
+        check(await page.locator('.player:visible').count() === 1, size.name + ' Cyrillic nickname search');
+        check(await page.locator('.player:visible').getAttribute('data-id') === 'ebosh-karasuoshi', size.name + ' correct nickname match');
+        await page.locator('#search').fill('does-not-exist');
+        check(await page.locator('#empty').isVisible(), size.name + ' empty state');
+        await page.locator('#search').fill('');
+        await page.locator('#sort').selectOption('gs-asc');
+        check(await page.locator('.player').first().getAttribute('data-id') === 'virtual-corruption', size.name + ' ascending GS');
+        await page.locator('#sort').selectOption('gs-desc');
+        check(await page.locator('.player').first().getAttribute('data-id') === 'magga-no', size.name + ' descending GS');
+        await page.locator('.player[data-id="magga-no"] input').check();
+        await page.locator('.player[data-id="fros-anholia"] input').check();
+        check(await page.locator('#selected-count').innerText() === '2', size.name + ' selection count');
+        check(await page.locator('#copy').isEnabled(), size.name + ' copy enabled');
+        await page.locator('#capacity').selectOption('20');
+        await page.reload({waitUntil:'domcontentloaded'});
+        check(await page.locator('#selected-count').innerText() === '2', size.name + ' roster persistence');
+        check(await page.locator('#capacity').inputValue() === '20', size.name + ' capacity persistence');
+        await page.locator('#clear').click();
+        check(await page.locator('#selected-count').innerText() === '0', size.name + ' reset selection');
+        check(await page.locator('#copy').isDisabled(), size.name + ' copy disabled after reset');
+      }
+
       await page.close();
     }
     await context.close();
@@ -124,5 +158,5 @@ if (failures.length) {
   console.error('SITE CHECK FAILED:\n' + failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('SITE CHECK PASSED: 8 screenshots saved in site-screenshots/');
+  console.log('SITE CHECK PASSED: 10 screenshots saved in site-screenshots/');
 }

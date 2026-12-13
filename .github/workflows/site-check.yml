@@ -58,7 +58,7 @@ jobs:
           python3 - <<'PY'
           import os, time, urllib.request, re
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
-          pages = {'': 'Reported — рейды и аддоны', 'addons.html': 'Аддоны | Reported', 'barrow-deeps.html': 'Barrow Deeps | Reported', 'hyjal-summit.html': 'Hyjal Summit | Reported', 'site/addons.html': 'Аддоны | Reported'}
+          pages = {'': 'Reported — рейды и аддоны', 'addons.html': 'Аддоны | Reported', 'barrow-deeps.html': 'Barrow Deeps | Reported', 'hyjal-summit.html': 'Hyjal Summit | Reported', 'site/addons.html': 'Аддоны | Reported', 'roster-60.html': 'Ростер 60 | Reported'}
           for attempt in range(8):
               errors = []
               for path, title in pages.items():
