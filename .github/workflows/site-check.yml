@@ -51,3 +51,33 @@ jobs:
       - name: Deploy only after browser checks pass
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published page titles and navigation
+        env:
+          PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request, re
+          base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
+          pages = {'': 'Reported', 'addons.html': 'Аддоны | Reported', 'barrow-deeps.html': 'Barrow Deeps | Reported', 'hyjal-summit.html': 'Hyjal Summit | Reported', 'site/addons.html': 'Аддоны | Reported'}
+          for attempt in range(8):
+              errors = []
+              for path, title in pages.items():
+                  try:
+                      req = urllib.request.Request(base + path + '?release=' + os.environ['GITHUB_SHA'], headers={'Cache-Control': 'no-cache', 'User-Agent': 'Reported site verification'})
+                      with urllib.request.urlopen(req, timeout=12) as response:
+                          html = response.read().decode('utf-8')
+                      assert '<title>' + title + '</title>' in html, 'title not updated'
+                      assert 'og:site_name" content="Reported"' in html, 'missing preview metadata'
+                      assert not re.search(r'chatgpt|chat\.openai\.com|put-novichka|пут[ьи] новичка', html, re.I), 'obsolete or branded link text'
+                      if path == '':
+                          assert re.findall(r'<a href="([^"]+)"', html) == ['hyjal-summit.html', 'barrow-deeps.html', 'addons.html'], 'unexpected navigation'
+                      print('OK', path or '/', title, flush=True)
+                  except Exception as exc:
+                      errors.append(f'{path or "/"}: {exc}')
+              if not errors:
+                  break
+              print('\n'.join(errors), flush=True)
+              time.sleep(5)
+          else:
+              raise SystemExit('Published pages verification failed')
+          PY

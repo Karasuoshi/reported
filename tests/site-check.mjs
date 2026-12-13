@@ -45,14 +45,14 @@ try {
       }
       const forbidden = await page.evaluate(() => {
         const linkText = [...document.querySelectorAll('a[href]')].map(a => a.href + ' ' + a.textContent).join(' ');
-        return /chatgpt|chat\.openai\.com|put-novichka|путь новичка/i.test(document.title + ' ' + document.body.innerText + ' ' + linkText);
+        return /chatgpt|chat\.openai\.com|put-novichka|пут[ьи] новичка/i.test(document.title + ' ' + document.body.innerText + ' ' + linkText);
       });
       check(!forbidden, size.name + ' ' + item.name + ': obsolete or ChatGPT references');
       if (item.name === 'home') {
         const links=await page.locator('main nav a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
         check(JSON.stringify(links)===JSON.stringify(['hyjal-summit.html','barrow-deeps.html','addons.html']),size.name+' exactly three home sections');
         check(await page.locator('a[href]').count()===3,size.name+' exactly three home links');
-        check(await page.title()==='Reported · WoW Forever',size.name+' correct home title');
+        check(await page.title()==='Reported',size.name+' correct home title');
       }
       if (item.name === 'barrow-deeps') {
         check(await page.locator('article.boss').count() === 5, size.name + ' five bosses');
