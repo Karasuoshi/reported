@@ -48,13 +48,19 @@ try {
         return /chatgpt|chat\.openai\.com|put-novichka|пут[ьи] новичка/i.test(document.title + ' ' + document.body.innerText + ' ' + linkText);
       });
       check(!forbidden, size.name + ' ' + item.name + ': obsolete or ChatGPT references');
+      if (item.name !== 'home') {
+        const tabs=page.locator('.site-nav').first();
+        const destinations=await tabs.locator('a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')).filter(x=>!x.startsWith('#')));
+        check(JSON.stringify(destinations)===JSON.stringify(['./','hyjal-summit.html','barrow-deeps.html','addons.html','roster-60.html']),size.name+' '+item.name+' shared site navigation');
+        check(await tabs.locator('[aria-current="page"]').getAttribute('href')===item.path.slice(1),size.name+' '+item.name+' current tab');
+      }
       if (item.name === 'home') {
         const links=await page.locator('main nav a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
-        check(JSON.stringify(links)===JSON.stringify(['hyjal-summit.html','barrow-deeps.html','addons.html']),size.name+' exactly three home sections');
-        check(await page.locator('a[href]').count()===3,size.name+' exactly three home links');
-        check(await page.title()==='Reported — рейды и аддоны',size.name+' correct home title');
-        check(await page.locator('meta[property="og:title"]').getAttribute('content') === 'Reported — рейды и аддоны',size.name+' correct sharing title');
-        check(await page.locator('meta[property="og:description"]').getAttribute('content') === 'WoW Forever: Hyjal Summit, Barrow Deeps и аддоны Reported.',size.name+' correct sharing description');
+        check(JSON.stringify(links)===JSON.stringify(['hyjal-summit.html','barrow-deeps.html','addons.html','roster-60.html']),size.name+' exactly four home sections');
+        check(await page.locator('a[href]').count()===4,size.name+' exactly four home links');
+        check(await page.title()==='Reported — рейды, аддоны и ростер',size.name+' correct home title');
+        check(await page.locator('meta[property="og:title"]').getAttribute('content') === 'Reported — рейды, аддоны и ростер',size.name+' correct sharing title');
+        check(await page.locator('meta[property="og:description"]').getAttribute('content') === 'WoW Forever: Hyjal Summit, Barrow Deeps, аддоны и ростер Reported.',size.name+' correct sharing description');
       }
       if (item.name === 'barrow-deeps') {
         check(await page.locator('article.boss').count() === 5, size.name + ' five bosses');
@@ -123,7 +129,7 @@ try {
           check(Number(await row.getAttribute('data-gs'))>0, size.name + ' recovered missing equipment '+id);
           check(!(await row.locator('.spec strong').innerText()).includes('не открыт'), size.name + ' recovered talents '+id);
         }
-        check(await page.locator('a[href="index.html"],a[href="barrow-deeps.html"],a[href="hyjal-summit.html"],a[href="addons.html"]').count() === 0, size.name + ' detached roster page');
+        check(await page.locator('.site-nav a[aria-current="page"]').getAttribute('href') === 'roster-60.html', size.name + ' active roster section');
         check(!/информация для|для рейд.?лидера|для рла/i.test(await page.locator('body').innerText()), size.name + ' no contextual filler');
         check(await page.locator('.classicon img').count() === 16, size.name + ' game class icons on every player');
         check(await page.locator('.filter img').count() === 8, size.name + ' game icons on class filters');

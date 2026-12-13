@@ -58,7 +58,7 @@ jobs:
           python3 - <<'PY'
           import os, time, urllib.request, re
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
-          pages = {'': 'Reported — рейды и аддоны', 'addons.html': 'Аддоны | Reported', 'barrow-deeps.html': 'Barrow Deeps | Reported', 'hyjal-summit.html': 'Hyjal Summit | Reported', 'site/addons.html': 'Аддоны | Reported', 'roster-60.html': 'Ростер 60 | Reported'}
+          pages = {'': 'Reported — рейды, аддоны и ростер', 'addons.html': 'Аддоны | Reported', 'barrow-deeps.html': 'Barrow Deeps | Reported', 'hyjal-summit.html': 'Hyjal Summit | Reported', 'site/addons.html': 'Аддоны | Reported', 'roster-60.html': 'Ростер 60 | Reported'}
           for attempt in range(8):
               errors = []
               for path, title in pages.items():
@@ -70,9 +70,9 @@ jobs:
                       assert 'og:site_name" content="Reported"' in html, 'missing preview metadata'
                       assert not re.search(r'chatgpt|chat\.openai\.com|put-novichka|пут[ьи] новичка', html, re.I), 'obsolete or branded link text'
                       if path == '':
-                          assert 'property="og:title" content="Reported — рейды и аддоны"' in html, 'sharing title not updated'
-                          assert 'property="og:description" content="WoW Forever: Hyjal Summit, Barrow Deeps и аддоны Reported."' in html, 'sharing description not updated'
-                          assert re.findall(r'<a href="([^"]+)"', html) == ['hyjal-summit.html', 'barrow-deeps.html', 'addons.html'], 'unexpected navigation'
+                          assert 'property="og:title" content="Reported — рейды, аддоны и ростер"' in html, 'sharing title not updated'
+                          assert 'property="og:description" content="WoW Forever: Hyjal Summit, Barrow Deeps, аддоны и ростер Reported."' in html, 'sharing description not updated'
+                          assert re.findall(r'<a href="([^"]+)"', html) == ['hyjal-summit.html', 'barrow-deeps.html', 'addons.html', 'roster-60.html'], 'unexpected navigation'
                       print('OK', path or '/', title, flush=True)
                   except Exception as exc:
                       errors.append(f'{path or "/"}: {exc}')
