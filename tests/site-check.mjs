@@ -12,7 +12,7 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
 try {
   await mkdir('site-screenshots', { recursive: true });
   for (let i = 0; i < 40; i++) {
-    try { const r = await fetch(base); if (r.ok) break; } catch {}
+    try { const r = await fetch(base, { method: 'HEAD' }); if (r.ok) break; } catch {}
     await new Promise(resolve => setTimeout(resolve, 250));
   }
   browser = await chromium.launch({ headless: true });
@@ -39,13 +39,17 @@ try {
       for (const href of info.internalLinks) {
         const url = new URL(href, base + item.path);
         if (url.origin === base) {
-          const r = await fetch(url);
+          const r = await fetch(url, { method: 'HEAD' });
           check(r.ok, size.name + ' ' + item.name + ': broken link ' + href + ' (' + r.status + ')');
         }
       }
       if (item.name === 'barrow-deeps') {
         check(await page.locator('article.boss').count() === 5, size.name + ' five bosses');
         check(await page.locator('svg.arena').count() === 5, size.name + ' five diagrams');
+        check(await page.locator('article.boss .phasebox').count() === 5, size.name + ' five phase sections');
+        check(await page.locator('#classbuffs').count() === 0, size.name + ' no generic buff section');
+        const missingAnchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.getElementById(h.slice(1))));
+        check(!missingAnchors.length, size.name + ' missing anchors: ' + missingAnchors.join(', '));
         check(await page.locator('article.boss a.go').count() === 5, size.name + ' five kill links');
         await page.locator('#composition summary').click();
         await page.locator('#slot-0').fill('TestTank');
