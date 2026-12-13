@@ -52,7 +52,9 @@ try {
         const links=await page.locator('main nav a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
         check(JSON.stringify(links)===JSON.stringify(['hyjal-summit.html','barrow-deeps.html','addons.html']),size.name+' exactly three home sections');
         check(await page.locator('a[href]').count()===3,size.name+' exactly three home links');
-        check(await page.title()==='Reported',size.name+' correct home title');
+        check(await page.title()==='Reported — рейды и аддоны',size.name+' correct home title');
+        check(await page.locator('meta[property="og:title"]').getAttribute('content') === 'Reported — рейды и аддоны',size.name+' correct sharing title');
+        check(await page.locator('meta[property="og:description"]').getAttribute('content') === 'WoW Forever: Hyjal Summit, Barrow Deeps и аддоны Reported.',size.name+' correct sharing description');
       }
       if (item.name === 'barrow-deeps') {
         check(await page.locator('article.boss').count() === 5, size.name + ' five bosses');
