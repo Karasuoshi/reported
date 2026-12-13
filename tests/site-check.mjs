@@ -3,7 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 
 const base = 'http://127.0.0.1:8765';
-const pages = [{ path: '/', name: 'novice' }, { path: '/addons.html', name: 'addon' }];
+const pages = [{ path: '/', name: 'novice' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }];
 const sizes = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }];
 const server = spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 let browser;
@@ -43,6 +43,19 @@ try {
           check(r.ok, size.name + ' ' + item.name + ': broken link ' + href + ' (' + r.status + ')');
         }
       }
+      if (item.name === 'barrow-deeps') {
+        check(await page.locator('article.boss').count() === 5, size.name + ' five bosses');
+        check(await page.locator('svg.arena').count() === 5, size.name + ' five diagrams');
+        check(await page.locator('article.boss a.go').count() === 5, size.name + ' five kill links');
+        await page.locator('#composition summary').click();
+        await page.locator('#slot-0').fill('TestTank');
+        await page.reload({waitUntil:'domcontentloaded'});
+        await page.locator('#composition summary').click();
+        check(await page.locator('#slot-0').inputValue() === 'TestTank', size.name + ' local composition persistence');
+        await page.locator('#clear').click();
+        check(await page.locator('#slot-0').inputValue() === '', size.name + ' clear composition');
+        await page.locator('#composition summary').click();
+      }
       await page.close();
     }
     await context.close();
@@ -57,5 +70,5 @@ if (failures.length) {
   console.error('SITE CHECK FAILED:\n' + failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('SITE CHECK PASSED: 4 screenshots saved in site-screenshots/');
+  console.log('SITE CHECK PASSED: 6 screenshots saved in site-screenshots/');
 }
