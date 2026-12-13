@@ -113,9 +113,16 @@ try {
 
       if (item.name === 'roster-60') {
         check(await page.locator('.player').count() === 16, size.name + ' sixteen roster players');
-        check(await page.locator('.player[data-gs=""]').count() === 3, size.name + ' three unavailable GS values');
+        check(await page.locator('.player[data-gs=""]').count() === 0, size.name + ' all sixteen GS values available');
         check(await page.locator('.player[data-gs="0"]').count() === 0, size.name + ' no false zero GS');
         check(await page.locator('.player a.profile').count() === 16, size.name + ' sixteen profile links');
+        const profileUrls = await page.locator('.player a.profile').evaluateAll(xs=>xs.map(x=>x.href));
+        check(profileUrls.every(x=>x.startsWith('https://worldofwarcraft.blizzard.com/en-us/forever/eu/armory/character/')), size.name + ' every profile is official Blizzard Armory');
+        for (const id of ['abbat-failblink','iness-orkovna','wingus-ayboleet']) {
+          const row=page.locator('.player[data-id="'+id+'"]');
+          check(Number(await row.getAttribute('data-gs'))>0, size.name + ' recovered missing equipment '+id);
+          check(!(await row.locator('.spec strong').innerText()).includes('не открыт'), size.name + ' recovered talents '+id);
+        }
         check(await page.locator('a[href="index.html"],a[href="barrow-deeps.html"],a[href="hyjal-summit.html"],a[href="addons.html"]').count() === 0, size.name + ' detached roster page');
         check(!/информация для|для рейд.?лидера|для рла/i.test(await page.locator('body').innerText()), size.name + ' no contextual filler');
         check(await page.locator('.classicon img').count() === 16, size.name + ' game class icons on every player');
@@ -125,7 +132,7 @@ try {
         for (const name of ['Unholy Magic','Batranik Zugzug','Boris Bulletproof','Cnupm Htwoo','Кракатёнок Роман']) {
           const row = page.locator('.player[data-name="'+name+'"]');
           check(await row.locator('.guild-badge').innerText() === '(Kamasutra)', size.name + ' guild badge '+name);
-          check((await row.locator('a.profile').getAttribute('href')).startsWith('https://pyroblast.io/character/eu/'), size.name + ' correct Armory '+name);
+          check((await row.locator('a.profile').getAttribute('href')).startsWith('https://worldofwarcraft.blizzard.com/en-us/forever/eu/armory/character/'), size.name + ' correct Armory '+name);
           check(Number(await row.getAttribute('data-gs')) > 0, size.name + ' available GS '+name);
         }
         await page.locator('#search').fill('Kamasutra');
@@ -148,9 +155,11 @@ try {
         check(await page.locator('#empty').isVisible(), size.name + ' empty state');
         await page.locator('#search').fill('');
         await page.locator('#sort').selectOption('gs-asc');
-        check(await page.locator('.player').first().getAttribute('data-id') === 'virtual-corruption', size.name + ' ascending GS');
+        const ascending = await page.locator('.player').evaluateAll(xs=>xs.map(x=>Number(x.dataset.gs)));
+        check(ascending.every((x,i)=>i===0||x>=ascending[i-1]), size.name+' ascending GS');
         await page.locator('#sort').selectOption('gs-desc');
-        check(await page.locator('.player').first().getAttribute('data-id') === 'magga-no', size.name + ' descending GS');
+        const descending = await page.locator('.player').evaluateAll(xs=>xs.map(x=>Number(x.dataset.gs)));
+        check(descending.every((x,i)=>i===0||x<=descending[i-1]), size.name+' descending GS');
         await page.locator('.player[data-id="magga-no"] input').check();
         await page.locator('.player[data-id="fros-anholia"] input').check();
         check(await page.locator('#selected-count').innerText() === '2', size.name + ' selection count');
