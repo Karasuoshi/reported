@@ -3,7 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 
 const base = 'http://127.0.0.1:8765';
-const pages = [{ path: '/', name: 'novice' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }, { path: '/hyjal-summit.html', name: 'hyjal-summit' }];
+const pages = [{ path: '/', name: 'home' }, { path: '/addons.html', name: 'addon' }, { path: '/barrow-deeps.html', name: 'barrow-deeps' }, { path: '/hyjal-summit.html', name: 'hyjal-summit' }];
 const sizes = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }];
 const server = spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 let browser;
@@ -42,6 +42,17 @@ try {
           const r = await fetch(url, { method: 'HEAD' });
           check(r.ok, size.name + ' ' + item.name + ': broken link ' + href + ' (' + r.status + ')');
         }
+      }
+      const forbidden = await page.evaluate(() => {
+        const linkText = [...document.querySelectorAll('a[href]')].map(a => a.href + ' ' + a.textContent).join(' ');
+        return /chatgpt|chat\.openai\.com|put-novichka|путь новичка/i.test(document.title + ' ' + document.body.innerText + ' ' + linkText);
+      });
+      check(!forbidden, size.name + ' ' + item.name + ': obsolete or ChatGPT references');
+      if (item.name === 'home') {
+        const links=await page.locator('main nav a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
+        check(JSON.stringify(links)===JSON.stringify(['hyjal-summit.html','barrow-deeps.html','addons.html']),size.name+' exactly three home sections');
+        check(await page.locator('a[href]').count()===3,size.name+' exactly three home links');
+        check(await page.title()==='Reported · WoW Forever',size.name+' correct home title');
       }
       if (item.name === 'barrow-deeps') {
         check(await page.locator('article.boss').count() === 5, size.name + ' five bosses');
