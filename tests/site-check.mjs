@@ -129,7 +129,7 @@ try {
           check(Number(await row.getAttribute('data-gs'))>0, size.name + ' recovered missing equipment '+id);
           check(!(await row.locator('.spec strong').innerText()).includes('не открыт'), size.name + ' recovered talents '+id);
         }
-        check((await page.locator('.eyebrow').innerText()).includes('26 декабря 2026'), size.name + ' current refresh date');
+        check((await page.locator('.eyebrow').textContent()).includes('26 декабря 2026'), size.name + ' current refresh date');
         check(await page.locator('.player[data-id="magga-no"] .spec strong').innerText() === 'Воздаяние', size.name + ' updated Magga specialization');
         check(await page.locator('.player[data-id="boris-bulletproof"] .spec strong').innerText() === 'Бой', size.name + ' updated Boris specialization');
         check(await page.locator('.player[data-id="the-amper"] .spec strong').innerText() === 'Тьма', size.name + ' new Amper specialization');
@@ -206,3 +206,5 @@ if (failures.length) {
 } else {
   console.log('SITE CHECK PASSED: 10 screenshots saved in site-screenshots/');
 }
+
+
