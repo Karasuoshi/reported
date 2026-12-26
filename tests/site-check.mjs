@@ -118,31 +118,35 @@ try {
       }
 
       if (item.name === 'roster-60') {
-        check(await page.locator('.player').count() === 16, size.name + ' sixteen roster players');
-        check(await page.locator('.player[data-gs=""]').count() === 0, size.name + ' all sixteen GS values available');
+        check(await page.locator('.player').count() === 23, size.name + ' twenty-three roster players');
+        check(await page.locator('.player[data-gs=""]').count() === 0, size.name + ' all twenty-three GS values available');
         check(await page.locator('.player[data-gs="0"]').count() === 0, size.name + ' no false zero GS');
-        check(await page.locator('.player a.profile').count() === 16, size.name + ' sixteen profile links');
+        check(await page.locator('.player a.profile').count() === 23, size.name + ' twenty-three profile links');
         const profileUrls = await page.locator('.player a.profile').evaluateAll(xs=>xs.map(x=>x.href));
         check(profileUrls.every(x=>x.startsWith('https://worldofwarcraft.blizzard.com/en-us/forever/eu/armory/character/')), size.name + ' every profile is official Blizzard Armory');
-        for (const id of ['abbat-failblink','iness-orkovna','wingus-ayboleet']) {
+        for (const id of ['abbat-failblink','iness-orkovna','wingus-ayboleet','wandering-fingers']) {
           const row=page.locator('.player[data-id="'+id+'"]');
           check(Number(await row.getAttribute('data-gs'))>0, size.name + ' recovered missing equipment '+id);
           check(!(await row.locator('.spec strong').innerText()).includes('не открыт'), size.name + ' recovered talents '+id);
         }
+        check((await page.locator('.eyebrow').innerText()).includes('26 декабря 2026'), size.name + ' current refresh date');
+        check(await page.locator('.player[data-id="magga-no"] .spec strong').innerText() === 'Воздаяние', size.name + ' updated Magga specialization');
+        check(await page.locator('.player[data-id="boris-bulletproof"] .spec strong').innerText() === 'Бой', size.name + ' updated Boris specialization');
+        check(await page.locator('.player[data-id="the-amper"] .spec strong').innerText() === 'Тьма', size.name + ' new Amper specialization');
         check(await page.locator('.site-nav a[aria-current="page"]').getAttribute('href') === 'roster-60.html', size.name + ' active roster section');
         check(!/информация для|для рейд.?лидера|для рла/i.test(await page.locator('body').innerText()), size.name + ' no contextual filler');
-        check(await page.locator('.classicon img').count() === 16, size.name + ' game class icons on every player');
-        check(await page.locator('.filter img').count() === 8, size.name + ' game icons on class filters');
+        check(await page.locator('.classicon img').count() === 23, size.name + ' game class icons on every player');
+        check(await page.locator('.filter img').count() === 9, size.name + ' game icons on class filters');
         check(await page.locator('.classicon svg,.filter svg').count() === 0, size.name + ' no replacement class drawings');
-        check(await page.locator('.guild-badge').count() === 5, size.name + ' five Kamasutra badges');
-        for (const name of ['Unholy Magic','Batranik Zugzug','Boris Bulletproof','Cnupm Htwoo','Кракатёнок Роман']) {
+        check(await page.locator('.guild-badge').count() === 11, size.name + ' eleven Kamasutra badges');
+        for (const name of ['Unholy Magic','Batranik Zugzug','Boris Bulletproof','Cnupm Htwoo','Кракатёнок Роман','Destroyme Solo','Shammy Black','Youpz Toodey','Опаопа Оопапа','The Amper','Разритель Дупла']) {
           const row = page.locator('.player[data-name="'+name+'"]');
           check(await row.locator('.guild-badge').innerText() === '(Kamasutra)', size.name + ' guild badge '+name);
           check((await row.locator('a.profile').getAttribute('href')).startsWith('https://worldofwarcraft.blizzard.com/en-us/forever/eu/armory/character/'), size.name + ' correct Armory '+name);
           check(Number(await row.getAttribute('data-gs')) > 0, size.name + ' available GS '+name);
         }
         await page.locator('#search').fill('Kamasutra');
-        check(await page.locator('.player:visible').count() === 5, size.name + ' guild search');
+        check(await page.locator('.player:visible').count() === 11, size.name + ' guild search');
         await page.locator('#search').fill('Спирт');
         check(await page.locator('.player:visible').getAttribute('data-id') === 'cnupm-htwoo', size.name + ' Cyrillic alias for Cnupm');
         await page.locator('#search').fill('');
@@ -151,8 +155,15 @@ try {
         await page.locator('.player[data-class="Warrior"] input').check();
         check((await page.locator('#selection-detail').innerText()).includes('Воин × 1'), size.name + ' warrior composition summary');
         await page.locator('#clear').click();
+        await page.locator('[data-filter="Shaman"]').click();
+        check(await page.locator('.player:visible').count() === 1, size.name + ' shaman filter');
+        await page.locator('.player[data-class="Shaman"] input').check();
+        check((await page.locator('#selection-detail').innerText()).includes('Шаман × 1'), size.name + ' shaman composition summary');
+        await page.locator('#clear').click();
+        check(await page.locator('.player[data-group="Reported"]').count() === 12, size.name + ' twelve Reported level 60 players');
+        check(await page.locator('.player[data-group="Kamasutra"]').count() === 11, size.name + ' eleven Kamasutra level 60 players');
         await page.locator('[data-filter="Paladin"]').click();
-        check(await page.locator('.player:visible').count() === 3, size.name + ' paladin filter');
+        check(await page.locator('.player:visible').count() === 4, size.name + ' paladin filter');
         await page.locator('[data-filter="all"]').click();
         await page.locator('#search').fill('Эбош');
         check(await page.locator('.player:visible').count() === 1, size.name + ' Cyrillic nickname search');
